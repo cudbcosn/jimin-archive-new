@@ -2,185 +2,195 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S1 EP.4 | JIMIN ARCHIVE</title>
-
   <style>
+    :root {
+      --bg: #F5F3EF;
+      --white: #FFFEFA;
+      --text: #302D2A;
+      --muted: #89837B;
+      --line: #DED9D1;
+      --accent: #A58B73;
+      --soft: #E8DFD3;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      padding: 24px 16px 40px;
-      background: #F5F3EF;
-      color: #302D2A;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "PingFang SC", sans-serif;
+      padding: 0 18px 50px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Microsoft YaHei", sans-serif;
     }
 
     .container {
-      max-width: 850px;
+      width: 100%;
+      max-width: 760px;
       margin: 0 auto;
     }
 
-    h1 {
-      margin: 12px 0;
-      font-size: 24px;
-      font-weight: 500;
-      text-align: center;
-    }
-
-    .subtitle {
-      margin-bottom: 24px;
-      color: #89837B;
-      font-size: 12px;
-      text-align: center;
-      letter-spacing: 1px;
-    }
-
-    .video-selector {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .video-button {
-      padding: 10px 22px;
-      border: 1px solid #DED9D1;
-      border-radius: 24px;
-      background: #FFFEFA;
-      color: #89837B;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .video-button.active {
-      background: #E8DFD3;
-      border-color: #A58B73;
-      color: #302D2A;
-    }
-
-    .video-box {
-      width: 100%;
-      overflow: hidden;
-      border-radius: 4px;
-      background: #171513;
-    }
-
-    video {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 75vh;
-      background: #171513;
-    }
-
-    .current-title {
-      margin-top: 16px;
-      font-size: 16px;
-      text-align: center;
-    }
-
-    .message {
-      margin-top: 12px;
-      color: #89837B;
-      font-size: 12px;
-      line-height: 1.8;
-      text-align: center;
-      overflow-wrap: anywhere;
+    header {
+      padding: 28px 0 22px;
+      border-bottom: 1px solid var(--line);
     }
 
     .back {
-      display: block;
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 280px;
-      margin: 28px auto 0;
-      padding: 16px 22px;
-      border: 1px solid #DED9D1;
-      border-radius: 28px;
-      background: #FFFEFA;
-      color: #A58B73;
-      font-size: 15px;
+      display: inline-block;
+      color: var(--muted);
       text-decoration: none;
-      text-align: center;
-      cursor: pointer;
+      font-size: 13px;
+      margin-bottom: 24px;
     }
 
-    .back:active {
-      background: #E8DFD3;
+    .back:hover {
+      color: var(--accent);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .video-section {
+      padding-top: 28px;
+    }
+
+    .video-title {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0 0 16px;
+    }
+
+    .video-player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #211f1c;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .video-player video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #211f1c;
+    }
+
+    .video-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .video-button {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      border-radius: 30px;
+      padding: 10px 19px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .video-button.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .video-button:active {
+      transform: scale(.97);
+    }
+
+    .description {
+      margin-top: 22px;
+      padding: 17px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 45px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
     }
   </style>
 </head>
 
 <body>
-  <main class="container">
+  <div class="container">
 
-    <h1>行李箱第二次丢失</h1>
+    <header>
+      <a class="back" href=" ">← 返回视频收藏馆</a >
+      <div class="eyebrow">JIMIN ARCHIVE</div>
+      <h1>S1 EP.4</h1>
+      <div class="subtitle"></div>
+    </header>
 
-    <div class="subtitle">
-      JIMIN ARCHIVE · VIDEO COLLECTION
-    </div>
+    <main class="video-section">
+      <h2 class="video-title" id="currentTitle">1</h2>
 
-    <!-- 两个视频的切换按钮 -->
-    <div class="video-selector">
-      <button
-        class="video-button active"
-        data-index="0"
-        type="button"
-      >
-        行李箱第二次丢失
-      </button>
-
-      <button
-        class="video-button"
-        data-index="1"
-        type="button"
-      >
-        行李箱找回挑战
-      </button>
-    </div>
-
-    <!-- 视频播放器 -->
-    <div class="video-box">
-      <video
-        id="video"
-        controls
-        playsinline
-        webkit-playsinline
-        preload="metadata"
-      >
-        <source
-          id="videoSource"
-          src="./行李箱第二次丢失.mp4"
-          type="video/mp4"
+      <div class="video-player">
+        <video
+          id="videoPlayer"
+          controls
+          playsinline
+          webkit-playsinline
+          preload="metadata"
         >
-        当前浏览器不支持播放此视频。
-      </video>
-    </div>
+          <source src="./行李箱第二次丢失.mp4" type="video/mp4">
+          你的浏览器暂不支持视频播放。
+        </video>
+      </div>
 
-    <div class="current-title" id="currentTitle">
-      S1 EP.4
-    </div>
+      <div class="video-buttons">
+        <button class="video-button active" data-index="0">1</button>
+        <button class="video-button" data-index="1">2</button>
+        <button class="video-button" data-index="2">3</button>
+      </div>
 
-    <div class="message" id="message">
-      点击上方按钮切换视频，点击播放器中的播放按钮即可观看。
-    </div>
+      <div class="description">
+        收藏朴智旻那些让人忍不住反复观看的可爱瞬间。
+      </div>
+    </main>
 
-    <!-- 返回视频收藏馆 -->
-    <a
-      class="back"
-      href=" "
-    >
-      ← 返回视频收藏馆
-    </a >
+    <footer>
+      JIMIN ARCHIVE · FOR PARK JIMIN
+    </footer>
 
-  </main>
+  </div>
 
   <script>
     const videos = [
@@ -191,56 +201,41 @@
       {
         title: "行李箱找回挑战",
         url: "./行李箱找回挑战.mp4"
+      },
+      {
+        title: "智旻好饿",
+        url: "./智旻好饿.mp4"
       }
     ];
 
-    const video = document.getElementById("video");
-    const videoSource = document.getElementById("videoSource");
+    const player = document.getElementById("videoPlayer");
     const currentTitle = document.getElementById("currentTitle");
-    const message = document.getElementById("message");
     const buttons = document.querySelectorAll(".video-button");
 
-    function switchVideo(index) {
-      const item = videos[index];
+    function playVideo(index) {
+      const video = videos[index];
 
-      if (!item) return;
+      if (!video) return;
 
-      // 切换视频时停止当前播放
-      video.pause();
+      player.pause();
+      player.src = video.url;
+      player.load();
 
-      // 更换视频地址
-      videoSource.src = item.url;
-      video.load();
+      currentTitle.textContent = video.title;
 
-      // 更新标题和提示文字
-      currentTitle.textContent = item.title;
-      message.textContent = "点击播放器中的播放按钮即可观看。";
+      buttons.forEach((button, i) => {
+        button.classList.toggle("active", i === index);
+      });
 
-      // 更新按钮选中状态
-      buttons.forEach((button, buttonIndex) => {
-        button.classList.toggle(
-          "active",
-          buttonIndex === index
-        );
+      player.play().catch(() => {
+        // iPhone 等设备可能需要用户手动点击播放
       });
     }
 
-    // 绑定视频切换按钮
-    buttons.forEach((button) => {
+    buttons.forEach(button => {
       button.addEventListener("click", () => {
-        switchVideo(Number(button.dataset.index));
+        playVideo(Number(button.dataset.index));
       });
-    });
-
-    // 视频加载成功
-    video.addEventListener("loadedmetadata", () => {
-      message.textContent = "视频已加载，请点击播放按钮观看。";
-    });
-
-    // 视频加载失败
-    video.addEventListener("error", () => {
-      message.textContent =
-        "视频加载失败，请联系旻吧。";
     });
   </script>
 </body>
